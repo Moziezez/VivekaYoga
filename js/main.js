@@ -80,6 +80,104 @@ document.getElementById('modal-close').addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 autoTimer = setTimeout(openModal, 5000);
 
+// === PILLAR MODAL ===
+// Inhalte der vier Säulen – hier können die Texte einfach angepasst werden.
+const pillarInfo = {
+    atmung: {
+        emoji: '🌬️',
+        tag: 'Pranayama',
+        title: 'Atmung',
+        text: 'Der Atem ist die Brücke zwischen Körper und Geist. Im Pranayama lernst du, deinen Atem bewusst zu lenken – er wird ruhiger, tiefer und gleichmäßiger. So sammelst du Energie (Prana) und beruhigst das Nervensystem.',
+        points: [
+            'Vollständige Yoga-Atmung in Bauch, Flanken und Brust',
+            'Wechselatmung (Anuloma Viloma) für Ausgleich und Klarheit',
+            'Kapalabhati zur Reinigung und Aktivierung',
+            'Einfache Atemübungen für deinen Alltag'
+        ],
+        quote: '„Wenn der Atem ruhig wird, wird auch der Geist ruhig.“'
+    },
+    bewegung: {
+        emoji: '🌿',
+        tag: 'Asana Praxis',
+        title: 'Bewegung',
+        text: 'Die Asanas kräftigen und dehnen den Körper, lösen Verspannungen und halten die Wirbelsäule beweglich. Wir üben achtsam, im eigenen Tempo und ohne Leistungsdruck – jede Haltung wird an deinen Körper angepasst.',
+        points: [
+            'Sonnengruß (Surya Namaskar) zum Aufwärmen',
+            'Die 12 Grundhaltungen der Sivananda-Reihe',
+            'Varianten für Anfänger und Fortgeschrittene',
+            'Achtsames Halten statt schneller Abfolgen'
+        ],
+        quote: '„Asana bedeutet: fest und angenehm sitzen – Stabilität und Leichtigkeit zugleich.“'
+    },
+    entspannung: {
+        emoji: '🌊',
+        tag: 'Tiefes Loslassen',
+        title: 'Entspannung',
+        text: 'Zwischen den Haltungen und am Ende jeder Stunde gibt es bewusste Ruhephasen. In der Tiefenentspannung lässt du Körperteil für Körperteil los – Muskeln, Gedanken und Anspannung dürfen sich lösen.',
+        points: [
+            'Shavasana – Ruhe in der Rückenlage',
+            'Geführte Tiefenentspannung durch den ganzen Körper',
+            'Kurze Entspannungspausen zwischen den Asanas',
+            'Hilfreich bei Stress, Unruhe und Schlafproblemen'
+        ],
+        quote: '„Loslassen ist keine Schwäche, sondern der Beginn von Kraft.“'
+    },
+    meditation: {
+        emoji: '✨',
+        tag: 'Innere Stille',
+        title: 'Meditation',
+        text: 'Meditation führt nach innen. Mit Konzentrationsübungen, Mantras und stillem Sitzen lernst du, Gedanken zu beobachten, ohne dich in ihnen zu verlieren – und findest einen Ort der Ruhe in dir.',
+        points: [
+            'Aufrechtes, bequemes Sitzen',
+            'Konzentration auf Atem, Mantra oder einen Punkt',
+            'Kurze Meditationen am Anfang und Ende der Stunde',
+            'Impulse für eine eigene Praxis zu Hause'
+        ],
+        quote: '„In der Stille findest du, wonach du draußen suchst.“'
+    }
+};
+
+const pillarModal = document.getElementById('pillar-modal');
+let lastPillarCard = null;
+function openPillarModal(key, card) {
+    const info = pillarInfo[key];
+    if (!info) return;
+    document.getElementById('pillar-modal-emoji').textContent = info.emoji;
+    document.getElementById('pillar-modal-tag').textContent = info.tag;
+    document.getElementById('pillar-modal-title').textContent = info.title;
+    document.getElementById('pillar-modal-text').textContent = info.text;
+    document.getElementById('pillar-modal-quote').textContent = info.quote;
+    document.getElementById('pillar-modal-list').replaceChildren(...info.points.map(p => {
+        const li = document.createElement('li');
+        li.textContent = p;
+        return li;
+    }));
+    clearTimeout(autoTimer); // Session-Popup nicht darüber öffnen
+    lastPillarCard = card;
+    pillarModal.classList.add('active');
+    document.getElementById('pillar-modal-close').focus();
+}
+function closePillarModal() {
+    pillarModal.classList.remove('active');
+    if (lastPillarCard) lastPillarCard.focus();
+}
+document.querySelectorAll('.pillar-card[data-pillar]').forEach(card => {
+    card.addEventListener('click', () => openPillarModal(card.dataset.pillar, card));
+    card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPillarModal(card.dataset.pillar, card);
+        }
+    });
+});
+document.getElementById('pillar-modal-close').addEventListener('click', closePillarModal);
+pillarModal.addEventListener('click', e => { if (e.target === pillarModal) closePillarModal(); });
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (pillarModal.classList.contains('active')) closePillarModal();
+    else if (modal.classList.contains('active')) closeModal();
+});
+
 // === SCROLL REVEAL ===
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver(entries => {

@@ -603,6 +603,73 @@ nav.scrolled {
     background: linear-gradient(135deg, #7a5ca3, #6a4c93);
 }
 
+/* === PILLAR MODAL === */
+.pillar-modal-card {
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+}
+
+.pillar-modal-emoji {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.pillar-modal-card .modal-title {
+    margin-bottom: 18px;
+}
+
+.pillar-modal-text {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--text-light);
+    margin-bottom: 26px;
+}
+
+.pillar-modal-list {
+    list-style: none;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pillar-modal-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--pale-green);
+    line-height: 1.5;
+}
+
+.pillar-modal-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--light-orange);
+    box-shadow: 0 0 10px rgba(244, 162, 97, 0.6);
+}
+
+.pillar-modal-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--purple-light);
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .pillar-modal-card {
+        padding: 40px 28px;
+    }
+}
+
 /* === SECTIONS GENERAL === */
 section {
     position: relative;
@@ -767,7 +834,29 @@ section {
     border-radius: 14px;
     padding: 18px 20px;
     transition: all 0.3s var(--transition);
-    cursor: default;
+    cursor: none;
+    position: relative;
+}
+
+.pillar-card::after {
+    content: '+';
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 1rem;
+    color: var(--text-muted);
+    transition: color 0.3s, transform 0.3s var(--transition);
+}
+
+.pillar-card:hover::after,
+.pillar-card:focus-visible::after {
+    color: var(--light-orange);
+    transform: rotate(90deg);
+}
+
+.pillar-card:focus-visible {
+    outline: 1px solid var(--light-orange);
+    outline-offset: 3px;
 }
 
 .pillar-card:hover {

@@ -81,6 +81,21 @@
         </div>
     </div>
 
+    <!-- PILLAR MODAL -->
+    <div class="modal-overlay" id="pillar-modal" role="dialog" aria-modal="true" aria-labelledby="pillar-modal-title">
+        <div class="modal-card pillar-modal-card">
+            <button class="modal-close" id="pillar-modal-close" aria-label="Schließen">✕</button>
+            <span class="pillar-modal-emoji" id="pillar-modal-emoji"></span>
+            <span class="modal-tag" id="pillar-modal-tag"></span>
+            <h2 class="modal-title" id="pillar-modal-title"></h2>
+            <p class="pillar-modal-text" id="pillar-modal-text"></p>
+            <div class="modal-detail-label">Was dich erwartet</div>
+            <ul class="pillar-modal-list" id="pillar-modal-list"></ul>
+            <div class="modal-divider"></div>
+            <p class="pillar-modal-quote" id="pillar-modal-quote"></p>
+        </div>
+    </div>
+
     <!-- HERO SECTION -->
     <section id="home">
         <div class="planet planet-1"></div>
@@ -138,22 +153,22 @@
 
                     <p class="pillars-title reveal reveal-delay-3">Die vier Säulen meiner Praxis</p>
                     <div class="pillars-grid">
-                        <div class="pillar-card reveal reveal-delay-1">
+                        <div class="pillar-card reveal reveal-delay-1" data-pillar="atmung" role="button" tabindex="0" aria-haspopup="dialog">
                             <span class="pillar-emoji">🌬️</span>
                             <span class="pillar-name">Atmung</span>
                             <span class="pillar-sub">Pranayama</span>
                         </div>
-                        <div class="pillar-card reveal reveal-delay-2">
+                        <div class="pillar-card reveal reveal-delay-2" data-pillar="bewegung" role="button" tabindex="0" aria-haspopup="dialog">
                             <span class="pillar-emoji">🌿</span>
                             <span class="pillar-name">Bewegung</span>
                             <span class="pillar-sub">Asana Praxis</span>
                         </div>
-                        <div class="pillar-card reveal reveal-delay-3">
+                        <div class="pillar-card reveal reveal-delay-3" data-pillar="entspannung" role="button" tabindex="0" aria-haspopup="dialog">
                             <span class="pillar-emoji">🌊</span>
                             <span class="pillar-name">Entspannung</span>
                             <span class="pillar-sub">Tiefes Loslassen</span>
                         </div>
-                        <div class="pillar-card reveal reveal-delay-4">
+                        <div class="pillar-card reveal reveal-delay-4" data-pillar="meditation" role="button" tabindex="0" aria-haspopup="dialog">
                             <span class="pillar-emoji">✨</span>
                             <span class="pillar-name">Meditation</span>
                             <span class="pillar-sub">Innere Stille</span>
