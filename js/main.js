@@ -219,4 +219,4 @@ const customIcon = L.divIcon({
 });
 L.marker([50.1109, 8.6821], { icon: customIcon })
     .addTo(map)
-    .bindPopup('<strong style="font-family:Jost,sans-serif;color:#1f3d2b;">Yoga Raum Viveka</strong><br>Friedensstraße 12, Frankfurt');
+    .bindPopup('<strong style="font-family:Jost,sans-serif;color:#1f3d2b;">Yoga Raum Viveka</strong><br>Friedensstraße 101, Hannover');
