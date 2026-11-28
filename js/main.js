@@ -78,7 +78,8 @@ function closeModal() {
 }
 document.getElementById('modal-close').addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-autoTimer = setTimeout(openModal, 5000);
+// Automatisches Session-Popup vorerst deaktiviert – zum Aktivieren die nächste Zeile wieder einkommentieren:
+// autoTimer = setTimeout(openModal, 5000);
 
 // === PILLAR MODAL ===
 // Inhalte der vier Säulen – hier können die Texte einfach angepasst werden.
