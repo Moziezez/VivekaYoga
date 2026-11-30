@@ -2,18 +2,76 @@
 const cursor = document.getElementById('cursor');
 const ring = document.getElementById('cursor-ring');
 let mx = 0, my = 0, rx = 0, ry = 0;
+// Ring-Bewegung:
+//  - Waehrend die Maus sich bewegt: wie gehabt (Nachziehen + CSS-Transition)
+//  - Maus steht still: CSS-Transition aus, Ring beschleunigt stetig ("Chirp")
+//    von seiner sichtbaren Position aus bis er am Ziel ist - kein Abbremsen/Springen
+const RING_K_FOLLOW = 0.18;  // Folgefaktor waehrend der Bewegung
+const RING_ACCEL = 1.02;     // Geschwindigkeitszuwachs pro Frame ab der Wegmitte
+const RING_CHIRP_FROM = 0.5; // ab welchem Restweg-Anteil beschleunigt wird (0.5 = Haelfte)
+const RING_APPROACH_MIN = 0.01, RING_APPROACH_MAX = 0.12; // Annaeherungsrate erste Haelfte
+let stopDist = 0, approachK = RING_APPROACH_MIN;
+const MOVE_IDLE_MS = 120;    // ab dann gilt die Maus als stillstehend
+const RING_TRANSITION_NO_MOVE = 'width 0.3s, height 0.3s, border-color 0.3s';
+let lastMove = 0, chirping = false, ringSpeed = 0, lastFrame = performance.now();
+let vx = 0, vy = 0; // zuletzt sichtbare Position (Mitte des Rings)
 document.addEventListener('mousemove', e => {
     mx = e.clientX; my = e.clientY;
     cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+    lastMove = performance.now();
 });
-function animateRing() {
-    rx += (mx - rx) * 0.18;
-    ry += (my - ry) * 0.18;
+function visibleRingCenter(half) {
+    const m = new DOMMatrixReadOnly(getComputedStyle(ring).transform);
+    return [m.m41 + half, m.m42 + half];
+}
+function animateRing(now) {
+    const frames = Math.min((now - lastFrame) / 16.667, 4); // bildratenunabhaengig
+    lastFrame = now;
     const half = ring.offsetWidth / 2;
-    ring.style.transform = `translate(${rx - half}px, ${ry - half}px)`;
+    if (now - lastMove < MOVE_IDLE_MS) {
+        // Maus bewegt sich: Verhalten wie vorher
+        if (chirping) { chirping = false; rx = vx; ry = vy; ring.style.transition = ''; }
+        rx += (mx - rx) * RING_K_FOLLOW;
+        ry += (my - ry) * RING_K_FOLLOW;
+        const [cx, cy] = visibleRingCenter(half);
+        // sichtbare Geschwindigkeit, geglaettet gegen Frame-Schwankungen
+        ringSpeed += (Math.hypot(cx - vx, cy - vy) / frames - ringSpeed) * 0.5;
+        vx = cx; vy = cy;
+        ring.style.transform = `translate(${rx - half}px, ${ry - half}px)`;
+    } else {
+        if (!chirping) {
+            // von der aktuell sichtbaren Position aus uebernehmen
+            [vx, vy] = visibleRingCenter(half);
+            ring.style.transition = RING_TRANSITION_NO_MOVE;
+            chirping = true;
+            stopDist = Math.hypot(mx - vx, my - vy);
+            // Annaeherungsrate so waehlen, dass die Geschwindigkeit nahtlos weiterlaeuft
+            approachK = stopDist > 0.5
+                ? Math.min(RING_APPROACH_MAX, Math.max(RING_APPROACH_MIN, ringSpeed / stopDist))
+                : RING_APPROACH_MIN;
+        }
+        const dx = mx - vx, dy = my - vy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0.5) {
+            if (dist > stopDist * RING_CHIRP_FROM) {
+                // erste Haelfte: wie vorher langsam annaehern
+                ringSpeed = dist * approachK;
+            } else {
+                // zweite Haelfte: gleichmaessig leicht schneller werden
+                // nie langsamer als die bisherige Annaeherung -> kein Ruck am Uebergang
+                ringSpeed = Math.max(ringSpeed * Math.pow(RING_ACCEL, frames), dist * approachK, 0.3);
+            }
+            const step = Math.min(dist, ringSpeed * frames);
+            vx += dx / dist * step; vy += dy / dist * step;
+        } else {
+            vx = mx; vy = my; ringSpeed = 0;
+        }
+        rx = vx; ry = vy;
+        ring.style.transform = `translate(${vx - half}px, ${vy - half}px)`;
+    }
     requestAnimationFrame(animateRing);
 }
-animateRing();
+requestAnimationFrame(animateRing);
 document.querySelectorAll('a, button, .pillar-card, .location-tag').forEach(el => {
     el.addEventListener('mouseenter', () => {
         ring.style.width = '56px'; ring.style.height = '56px';
