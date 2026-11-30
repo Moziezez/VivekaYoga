@@ -91,8 +91,8 @@ const pillarInfo = {
         text: 'Der Atem ist die Brücke zwischen Körper und Geist. Im Pranayama lernst du, deinen Atem bewusst zu lenken – er wird ruhiger, tiefer und gleichmäßiger. So sammelst du Energie (Prana) und beruhigst das Nervensystem.',
         points: [
             'Vollständige Yoga-Atmung in Bauch, Flanken und Brust',
+            'Feueratmung (Kapalabhati) zur Reinigung und Aktivierung',
             'Wechselatmung (Anuloma Viloma) für Ausgleich und Klarheit',
-            'Kapalabhati zur Reinigung und Aktivierung',
             'Einfache Atemübungen für deinen Alltag'
         ],
         quote: '„Wenn der Atem ruhig wird, wird auch der Geist ruhig.“'

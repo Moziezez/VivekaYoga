@@ -465,7 +465,7 @@ nav.scrolled {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s var(--transition);
-    padding: 24px;
+    padding: 14px;
 }
 
 .modal-overlay.active {
@@ -666,7 +666,7 @@ nav.scrolled {
 
 @media (max-width: 768px) {
     .pillar-modal-card {
-        padding: 40px 28px;
+        padding: 7px 14px 17px 14px;
     }
 }
 
@@ -1194,6 +1194,16 @@ body.light-theme nav {
 
     .nav-links {
         display: none;
+    }
+
+    .hero-scroll-hint {
+        left: 14px;
+        bottom: 14px;
+    }
+
+    .theme-toggle {
+        right: 7px;
+        bottom: 7px;
     }
 
     .profil-grid,
