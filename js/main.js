@@ -162,8 +162,8 @@ const pillarInfo = {
         title: 'Bewegung',
         text: 'Die Asanas kräftigen und dehnen den Körper, lösen Verspannungen und halten die Wirbelsäule beweglich. Wir üben achtsam, im eigenen Tempo und ohne Leistungsdruck – jede Haltung wird an deinen Körper angepasst.',
         points: [
-            'Sonnengruß (Surya Namaskar) zum Aufwärmen',
-            'Die 12 Grundhaltungen der Sivananda-Reihe',
+            'Sonnengruß (Sūrya Namaskāra) zum Aufwärmen',
+            'Die 12 Grundhaltungen der Śivānanda-Reihe',
             'Varianten für Anfänger und Fortgeschrittene',
             'Achtsames Halten statt schneller Abfolgen'
         ],
