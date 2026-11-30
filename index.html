@@ -2,287 +2,285 @@
 <html lang="de">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viveka Yoga · Bewegung & Entspannung</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viveka Yoga · Bewegung & Entspannung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- Backgrounds -->
-    <div class="ambient-bg"></div>
-    <div class="om-pattern"></div>
-    <canvas id="stars-canvas"></canvas>
-    <div class="ambient-orb-1"></div>
-    <div class="ambient-orb-2"></div>
+  <!-- Backgrounds -->
+  <div class="ambient-bg"></div>
+  <div class="om-pattern"></div>
+  <canvas id="stars-canvas"></canvas>
+  <div class="ambient-orb-1"></div>
+  <div class="ambient-orb-2"></div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor" id="cursor"></div>
-    <div class="cursor-ring" id="cursor-ring"></div>
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
 
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" id="themeToggle" title="Theme wechseln">🌙</button>
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" title="Theme wechseln">🌙</button>
 
-    <!-- NAVBAR -->
-    <nav id="navbar">
-        <a href="#home" class="nav-logo"><span class="om">ॐ</span> Mo Viveka</a>
-        <ul class="nav-links">
-            <li><a href="#profil">Profil</a></li>
-            <li><a href="#location">Ort</a></li>
-            <li><a href="#kontakt">Kontakt</a></li>
-            <li><a href="#impressum">Impressum</a></li>
-        </ul>
-    </nav>
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo"><span class="om">ॐ</span> Viveka Yoga</a>
+    <ul class="nav-links">
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#location">Ort</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#impressum">Impressum</a></li>
+    </ul>
+  </nav>
 
-    <!-- POPUP MODAL -->
-    <div class="modal-overlay" id="modal">
-        <div class="modal-card">
-            <button class="modal-close" id="modal-close">✕</button>
-            <span class="modal-tag">Upcoming · Nächste Session</span>
-            <h2 class="modal-title">Nächste Yoga<br>Session</h2>
-            <div class="modal-details">
-                <div class="modal-detail-row">
-                    <div class="modal-icon">🌅</div>
-                    <div>
-                        <div class="modal-detail-label">Datum & Uhrzeit</div>
-                        <div class="modal-detail-value">Samstag, 26. April 2026 · 08:30 Uhr</div>
-                    </div>
-                </div>
-                <div class="modal-detail-row">
-                    <div class="modal-icon">⏱</div>
-                    <div>
-                        <div class="modal-detail-label">Dauer</div>
-                        <div class="modal-detail-value">90 Minuten · Hatha Yoga</div>
-                    </div>
-                </div>
-                <div class="modal-detail-row">
-                    <div class="modal-icon">📍</div>
-                    <div>
-                        <div class="modal-detail-label">Ort</div>
-                        <div class="modal-detail-value">Yoga Raum Viveka · Friedensstr. 101, Hannover</div>
-                    </div>
-                </div>
-                <div class="modal-detail-row">
-                    <div class="modal-icon">🧘</div>
-                    <div>
-                        <div class="modal-detail-label">Level</div>
-                        <div class="modal-detail-value">Alle Levels willkommen</div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-divider"></div>
-            <button class="modal-cta" onclick="closeModal()">Jetzt anmelden</button>
+  <!-- POPUP MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close">✕</button>
+      <span class="modal-tag">Upcoming · Nächste Session</span>
+      <h2 class="modal-title">Nächste Yoga<br>Session</h2>
+      <div class="modal-details">
+        <div class="modal-detail-row">
+          <div class="modal-icon">🌅</div>
+          <div>
+            <div class="modal-detail-label">Datum & Uhrzeit</div>
+            <div class="modal-detail-value">Samstag, 26. April 2026 · 08:30 Uhr</div>
+          </div>
         </div>
+        <div class="modal-detail-row">
+          <div class="modal-icon">⏱</div>
+          <div>
+            <div class="modal-detail-label">Dauer</div>
+            <div class="modal-detail-value">90 Minuten · Hatha Yoga</div>
+          </div>
+        </div>
+        <div class="modal-detail-row">
+          <div class="modal-icon">📍</div>
+          <div>
+            <div class="modal-detail-label">Ort</div>
+            <div class="modal-detail-value">Yoga Raum Viveka · Friedensstr. 101, Hannover</div>
+          </div>
+        </div>
+        <div class="modal-detail-row">
+          <div class="modal-icon">🧘</div>
+          <div>
+            <div class="modal-detail-label">Level</div>
+            <div class="modal-detail-value">Alle Levels willkommen</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-divider"></div>
+      <button class="modal-cta" onclick="closeModal()">Jetzt anmelden</button>
     </div>
+  </div>
 
-    <!-- PILLAR MODAL -->
-    <div class="modal-overlay" id="pillar-modal" role="dialog" aria-modal="true" aria-labelledby="pillar-modal-title">
-        <div class="modal-card pillar-modal-card">
-            <button class="modal-close" id="pillar-modal-close" aria-label="Schließen">✕</button>
-            <span class="pillar-modal-emoji" id="pillar-modal-emoji"></span>
-            <span class="modal-tag" id="pillar-modal-tag"></span>
-            <h2 class="modal-title" id="pillar-modal-title"></h2>
-            <p class="pillar-modal-text" id="pillar-modal-text"></p>
-            <div class="modal-detail-label">Was dich erwartet</div>
-            <ul class="pillar-modal-list" id="pillar-modal-list"></ul>
-            <div class="modal-divider"></div>
-            <p class="pillar-modal-quote" id="pillar-modal-quote"></p>
-        </div>
+  <!-- PILLAR MODAL -->
+  <div class="modal-overlay" id="pillar-modal" role="dialog" aria-modal="true" aria-labelledby="pillar-modal-title">
+    <div class="modal-card pillar-modal-card">
+      <button class="modal-close" id="pillar-modal-close" aria-label="Schließen">✕</button>
+      <span class="pillar-modal-emoji" id="pillar-modal-emoji"></span>
+      <span class="modal-tag" id="pillar-modal-tag"></span>
+      <h2 class="modal-title" id="pillar-modal-title"></h2>
+      <p class="pillar-modal-text" id="pillar-modal-text"></p>
+      <div class="modal-detail-label">Was dich erwartet</div>
+      <ul class="pillar-modal-list" id="pillar-modal-list"></ul>
+      <div class="modal-divider"></div>
+      <p class="pillar-modal-quote" id="pillar-modal-quote"></p>
     </div>
+  </div>
 
-    <!-- HERO SECTION -->
-    <section id="home">
-        <div class="planet planet-1"></div>
-        <div class="planet planet-2"></div>
-        <div class="hero-inner">
-            <p class="hero-eyebrow">Yoga · Atemkurse · Bewegung · Entspannung</p>
-            <h1 class="hero-title"> Viveka Yoga <br> <em>Bewegung & Entspannung</em></h1>
-            <p class="hero-sub">Finde Balance zwischen <em>Körper, Geist</em> & Universum</p>
-            <div class="hero-cta-wrap">
-                <button class="btn-primary" onclick="openModal()">
-                    <span>🌿</span> Nächster Termin
-                </button>
-                <a href="#profil" class="btn-ghost">Mehr erfahren</a>
+  <!-- HERO SECTION -->
+  <section id="home">
+    <div class="planet planet-1"></div>
+    <div class="planet planet-2"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Yoga · Atemkurse · Bewegung · Entspannung</p>
+      <h1 class="hero-title"> Viveka Yoga <br> <em>Bewegung & Entspannung</em></h1>
+      <p class="hero-sub">Finde Balance zwischen <em>Körper, Geist</em> & Universum</p>
+      <div class="hero-cta-wrap">
+        <button class="btn-primary" onclick="openModal()">
+          <span>🌿</span> Nächster Termin
+        </button>
+        <a href="#profil" class="btn-ghost">Mehr erfahren</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <div class="cosmic-divider"></div>
+
+  <!-- PROFIL SECTION -->
+  <section id="profil">
+    <div class="section-inner">
+      <div class="profil-grid">
+        <div class="profil-image-wrap reveal">
+          <div class="profil-corner-decor"></div>
+          <div class="profil-image-frame">
+            <div class="profil-image-placeholder">
+              <span class="profil-avatar-symbol">🧘</span>
+              <span style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;">Foto
+                folgt</span>
             </div>
-        </div>
-        <div class="hero-scroll-hint">
-            <div class="scroll-line"></div>
-            <span>Scroll</span>
-        </div>
-    </section>
-
-    <div class="cosmic-divider"></div>
-
-    <!-- PROFIL SECTION -->
-    <section id="profil">
-        <div class="section-inner">
-            <div class="profil-grid">
-                <div class="profil-image-wrap reveal">
-                    <div class="profil-corner-decor"></div>
-                    <div class="profil-image-frame">
-                        <div class="profil-image-placeholder">
-                            <span class="profil-avatar-symbol">🧘</span>
-                            <span style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;">Foto
-                                folgt</span>
-                        </div>
-                        <div class="profil-name-overlay">
-                            <h3>Mo Viveka</h3>
-                            <p>Yoga Lehrer · Hannover</p>
-                        </div>
-                    </div>
-                    <div class="profil-corner-decor-br"></div>
-                </div>
-                <div class="profil-content">
-                    <span class="section-tag reveal">Über mich</span>
-                    <h2 class="section-title reveal reveal-delay-1">Verwurzelt in Tradition,<br>offen für das Jetzt</h2>
-                    <p class="profil-intro reveal reveal-delay-2">
-                        „Yoga ist kein Sport - es ist eine Begegnung mit dir selbst."
-                    </p>
-                    <p class="profil-body reveal reveal-delay-3">
-                        Mit der Sivananda Tradition als spirituelles Fundament begleite ich Menschen auf ihrem Weg zu
-                        mehr Klarheit, Stille und körperlichem Wohlbefinden. Jede Stunde ist ein Ritual — eine
-                        Einladung, tiefer in das eigene Wesen einzutauchen und gleichzeitig Teil von etwas Größerem zu
-                        werden.
-                    </p>
-
-                    <p class="pillars-title reveal reveal-delay-3">Die vier Säulen meiner Praxis</p>
-                    <div class="pillars-grid">
-                        <div class="pillar-card reveal reveal-delay-1" data-pillar="atmung" role="button" tabindex="0" aria-haspopup="dialog">
-                            <span class="pillar-emoji">🌬️</span>
-                            <span class="pillar-name">Atmung</span>
-                            <span class="pillar-sub">Pranayama</span>
-                        </div>
-                        <div class="pillar-card reveal reveal-delay-2" data-pillar="bewegung" role="button" tabindex="0" aria-haspopup="dialog">
-                            <span class="pillar-emoji">🌿</span>
-                            <span class="pillar-name">Bewegung</span>
-                            <span class="pillar-sub">Asana Praxis</span>
-                        </div>
-                        <div class="pillar-card reveal reveal-delay-3" data-pillar="entspannung" role="button" tabindex="0" aria-haspopup="dialog">
-                            <span class="pillar-emoji">🌊</span>
-                            <span class="pillar-name">Entspannung</span>
-                            <span class="pillar-sub">Tiefes Loslassen</span>
-                        </div>
-                        <div class="pillar-card reveal reveal-delay-4" data-pillar="meditation" role="button" tabindex="0" aria-haspopup="dialog">
-                            <span class="pillar-emoji">✨</span>
-                            <span class="pillar-name">Meditation</span>
-                            <span class="pillar-sub">Innere Stille</span>
-                        </div>
-                    </div>
-                    <div class="tradition-badge reveal">
-                        <span>🪷</span>
-                        Sivananda Hatha Yoga Tradition
-                    </div>
-                </div>
+            <div class="profil-name-overlay">
+              <h3>Mo Viveka</h3>
+              <p>Yoga Lehrer · Hannover</p>
             </div>
+          </div>
+          <div class="profil-corner-decor-br"></div>
         </div>
-    </section>
+        <div class="profil-content">
+          <span class="section-tag reveal">Über mich</span>
+          <h2 class="section-title reveal reveal-delay-1">Verwurzelt in Tradition,<br>offen für das Jetzt</h2>
+          <p class="profil-intro reveal reveal-delay-2">
+            „Yoga ist kein Sport - es ist eine Begegnung mit dir selbst."
+          </p>
+          <p class="profil-body reveal reveal-delay-3">
+            Mit der Sivananda Tradition als spirituelles Fundament begleite ich Menschen auf ihrem Weg zu
+            mehr Klarheit, Stille und körperlichem Wohlbefinden. Jede Stunde ist ein Ritual — eine
+            Einladung, tiefer in das eigene Wesen einzutauchen und gleichzeitig Teil von etwas Größerem zu
+            werden.
+          </p>
 
-    <div class="cosmic-divider"></div>
-
-    <!-- LOCATION SECTION -->
-    <section id="location">
-        <div class="section-inner">
-            <div class="location-grid">
-                <div class="location-info">
-                    <span class="section-tag reveal">Wo findest du mich</span>
-                    <h2 class="section-title reveal reveal-delay-1">Der Ort der<br>Stille & Praxis</h2>
-                    <div class="location-address-card reveal reveal-delay-2">
-                        <div class="address-line">
-                            Yoga Raum Viveka<br>
-                            Friedensstraße 101<br>
-                            30167 Hannover
-                        </div>
-                        <div class="location-tags">
-                            <span class="location-tag">🚇 U-Bahn: Vahrenwalder Platz</span>
-                            <span class="location-tag">🅿️ Parkplatz vorhanden</span>
-                            <span class="location-tag">♿ Barrierefrei (Fahrstuhl)</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="map-container reveal reveal-delay-2">
-                    <div id="leaflet-map"></div>
-                </div>
+          <p class="pillars-title reveal reveal-delay-3">Die vier Säulen meiner Praxis</p>
+          <div class="pillars-grid">
+            <div class="pillar-card reveal reveal-delay-1" data-pillar="atmung" role="button" tabindex="0" aria-haspopup="dialog">
+              <span class="pillar-emoji">🌬️</span>
+              <span class="pillar-name">Atmung</span>
+              <span class="pillar-sub">Pranayama</span>
             </div>
-        </div>
-    </section>
-
-    <div class="cosmic-divider"></div>
-
-    <!-- KONTAKT SECTION -->
-    <section id="kontakt">
-        <div class="kontakt-inner">
-            <span class="section-tag reveal">Kontakt</span>
-            <h2 class="section-title reveal reveal-delay-1">Lass uns<br>verbinden</h2>
-            <div class="kontakt-card reveal reveal-delay-2">
-                <p class="kontakt-text">
-                    Jede Reise beginnt mit einem ersten Schritt — oder in diesem Fall: einer einfachen Nachricht. Ich
-                    freue mich darauf, dich auf deinem Weg zu begleiten.
-                </p>
-                <div class="contact-links">
-                    <a href="mailto:yoga@mauriceviveka.de" class="contact-link">
-                        <span>📧</span> yoga@mauriceviveka.de
-                    </a>
-                    <a href="tel:+4969123456789" class="contact-link">
-                        <span>📞</span> +49 69 123 456 789
-                    </a>
-                    <a href="https://instagram.com" class="contact-link" target="_blank">
-                        <span>🌿</span> @mauriceviveka.yoga
-                    </a>
-                </div>
-                <button class="btn-primary" onclick="openModal()" style="display:inline-flex;">
-                    <span>🌀</span> Termin buchen
-                </button>
+            <div class="pillar-card reveal reveal-delay-2" data-pillar="bewegung" role="button" tabindex="0" aria-haspopup="dialog">
+              <span class="pillar-emoji">🌿</span>
+              <span class="pillar-name">Bewegung</span>
+              <span class="pillar-sub">Asana Praxis</span>
             </div>
-        </div>
-    </section>
-
-    <div class="cosmic-divider"></div>
-
-    <!-- IMPRESSUM SECTION -->
-    <section id="impressum">
-        <div class="section-inner">
-            <div class="impressum-content reveal">
-                <h3>Impressum</h3>
-                <p>
-                    <strong style="color:var(--pale-green);">Angaben gemäß § 5 TMG</strong><br><br>
-                    Mo Viveka<br>
-                    Friedensstraße 101<br>
-                    30167 Hannover<br>
-                    Deutschland<br><br>
-                    <strong style="color:var(--pale-green);">Kontakt</strong><br>
-                    E-Mail: yoga@mauriceviveka.de<br>
-                    Telefon: +49 69 123 456 789<br><br>
-                    <strong style="color:var(--pale-green);">Haftungsausschluss</strong><br>
-                    Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
-                    Vollständigkeit und Aktualität der Inhalte kann keine Gewähr übernommen werden. Alle Angaben sind
-                    freibleibend und unverbindlich.<br><br>
-                    <em style="color:rgba(127,191,159,0.4);font-family:'Cormorant Garamond',serif;">ॐ Namaste · In Liebe
-                        und Stille</em>
-                </p>
+            <div class="pillar-card reveal reveal-delay-3" data-pillar="entspannung" role="button" tabindex="0" aria-haspopup="dialog">
+              <span class="pillar-emoji">🌊</span>
+              <span class="pillar-name">Entspannung</span>
+              <span class="pillar-sub">Tiefes Loslassen</span>
             </div>
+            <div class="pillar-card reveal reveal-delay-4" data-pillar="meditation" role="button" tabindex="0" aria-haspopup="dialog">
+              <span class="pillar-emoji">✨</span>
+              <span class="pillar-name">Meditation</span>
+              <span class="pillar-sub">Innere Stille</span>
+            </div>
+          </div>
+          <div class="tradition-badge reveal">
+            <span>🪷</span>
+            Sivananda Hatha Yoga Tradition
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-logo"><span class="om">ॐ</span> Mo Viveka</div>
-        <div class="footer-links">
-            <a href="#home">Home</a>
-            <a href="#profil">Profil</a>
-            <a href="#kontakt">Kontakt</a>
-            <a href="#impressum">Impressum</a>
+  <div class="cosmic-divider"></div>
+
+  <!-- LOCATION SECTION -->
+  <section id="location">
+    <div class="section-inner">
+      <div class="location-grid">
+        <div class="location-info">
+          <span class="section-tag reveal">Wo findest du mich</span>
+          <h2 class="section-title reveal reveal-delay-1">Der Ort der<br>Stille & Praxis</h2>
+          <div class="location-address-card reveal reveal-delay-2">
+            <div class="address-line">
+              Yoga Raum Viveka<br>
+              Friedensstraße 101<br>
+              30167 Hannover
+            </div>
+            <div class="location-tags">
+              <span class="location-tag">🚇 U-Bahn: Vahrenwalder Platz</span>
+              <span class="location-tag">🅿️ Parkplatz vorhanden</span>
+              <span class="location-tag">♿ Barrierefrei (Fahrstuhl)</span>
+            </div>
+          </div>
         </div>
-        <div class="footer-copy">© 2026 · Viveka Yoga Hannover</div>
-    </footer>
+        <div class="map-container reveal reveal-delay-2">
+          <div id="leaflet-map"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="js/main.js"></script>
+  <div class="cosmic-divider"></div>
+
+  <!-- KONTAKT SECTION -->
+  <section id="kontakt">
+    <div class="kontakt-inner">
+      <span class="section-tag reveal">Kontakt</span>
+      <h2 class="section-title reveal reveal-delay-1">Lass uns<br>verbinden</h2>
+      <div class="kontakt-card reveal reveal-delay-2">
+        <p class="kontakt-text">
+          Jede Reise beginnt mit einem ersten Schritt — oder in diesem Fall: einer einfachen Nachricht. Ich
+          freue mich darauf, dich auf deinem Weg zu begleiten.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:yoga@mauriceviveka.de" class="contact-link">
+            <span>📧</span> yoga@mauriceviveka.de
+          </a>
+          <a href="tel:+4969123456789" class="contact-link">
+            <span>📞</span> +49 69 123 456 789
+          </a>
+          <a href="https://instagram.com" class="contact-link" target="_blank">
+            <span>🌿</span> @mauriceviveka.yoga
+          </a>
+        </div>
+        <button class="btn-primary" onclick="openModal()" style="display:inline-flex;">
+          <span>🌀</span> Termin buchen
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="cosmic-divider"></div>
+
+  <!-- IMPRESSUM SECTION -->
+  <section id="impressum">
+    <div class="section-inner">
+      <div class="impressum-content reveal">
+        <h3>Impressum</h3>
+        <p>
+          <strong style="color:var(--pale-green);">Angaben gemäß § 5 TMG</strong><br><br>
+          Mo Viveka<br>
+          Friedensstraße 101<br>
+          30167 Hannover<br>
+          Deutschland<br><br>
+          <strong style="color:var(--pale-green);">Kontakt</strong><br>
+          E-Mail: yoga@mauriceviveka.de<br>
+          Telefon: +49 69 123 456 789<br><br>
+          <strong style="color:var(--pale-green);">Haftungsausschluss</strong><br>
+          Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
+          Vollständigkeit und Aktualität der Inhalte kann keine Gewähr übernommen werden. Alle Angaben sind
+          freibleibend und unverbindlich.<br><br>
+          <em style="color:rgba(127,191,159,0.4);font-family:'Cormorant Garamond',serif;">ॐ Namaste · In Liebe
+            und Stille</em>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><span class="om">ॐ</span> Mo Viveka</div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#profil">Profil</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#impressum">Impressum</a>
+    </div>
+    <div class="footer-copy">© 2026 · Viveka Yoga Hannover</div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
 </body>
 
 </html>
